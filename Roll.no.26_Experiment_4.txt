@@ -1,0 +1,143 @@
+S5R2-26
+Gokul.S
+.
+                     Experiment_4
+                     ............
+
+INSERT INTO emp (emp_id, emp_name, street_no, city)
+    -> VALUES 
+    ->   ('E101', 'Adarsh', 101, 'MG road'),
+    ->   ('E102', 'Bony', 101, 'MG road'),
+    ->   ('E103', 'Catherin', 102, 'Kochin'),
+    ->   ('E104', 'Gleen', 104, 'Eranakulam'),
+    ->   ('E105', 'George', 201, 'MG road'),
+    ->   ('E106', 'Hayes', 101, 'MG road'),
+    ->   ('E107', 'Johnson', 102, 'Kochin'),
+    ->   ('E108', 'Jones', 101, 'Kochin'),
+    ->   ('E109', 'Karthic', 101, 'Eranakulam'),
+    ->   ('E110', 'Lavanya', 101, 'Palace road'),
+    ->   ('E111', 'Niharika', 102, 'Eranakulam');
+Query OK, 11 rows affected (0.02 sec)
+Records: 11  Duplicates: 0  Warnings: 0
+
+
+select * from emp;
++--------+----------+-----------+-------------+
+| emp_id | emp_name | street_no | city        |
++--------+----------+-----------+-------------+
+| E101   | Adarsh   | 101       | MG road     |
+| E102   | Bony     | 101       | MG road     |
+| E103   | Catherin | 102       | Kochin      |
+| E104   | Gleen    | 104       | Eranakulam  |
+| E105   | George   | 201       | MG road     |
+| E106   | Hayes    | 101       | MG road     |
+| E107   | Johnson  | 102       | Kochin      |
+| E108   | Jones    | 101       | Kochin      |
+| E109   | Karthic  | 101       | Eranakulam  |
+| E110   | Lavanya  | 101       | Palace road |
+| E111   | Niharika | 102       | Eranakulam  |
++--------+----------+-----------+-------------+
+11 rows in set (0.00 sec)
+
+INSERT INTO company(company_name, city)
+    -> VALUES
+    ->     ('SBI', 'MG road'),
+    ->     ('SBT', 'MG road'),
+    ->     ('Federal', 'Broadway'),
+    ->     ('Indian Bank', 'Kochin'),
+    ->     ('SIB', 'Eranakulam'),
+    ->     ('HDFC', 'Palace Road'),
+    ->     ('Axis', 'Kochin'),
+    ->     ('City Bank', 'Eranakulam');
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> select * from company;
++--------------+-------------+
+| company_name | city        |
++--------------+-------------+
+| Axis         | Kochin      |
+| City Bank    | Eranakulam  |
+| Federal      | Broadway    |
+| HDFC         | Palace Road |
+| Indian Bank  | Kochin      |
+| SBI          | MG road     |
+| SBT          | MG road     |
+| SIB          | Eranakulam  |
++--------------+-------------+
+8 rows in set (0.00 sec)
+
+...................................................................
+
+INSERT INTO works(emp_id,company_name,salary)
+    -> VALUES
+    -> ('E101','SBI',71000),
+    -> ('E102','SBI',90000),
+    -> ('E103','SBT',40000),
+    -> ('E104','Federal',37000),
+    -> ('E105','SBT',17000),
+    -> ('E106','Indian Bank',30000),
+    -> ('E107','SIB',21000),
+    -> ('E108','SIB',18000),
+    -> ('E109','Indian Bank',28000),
+    -> ('E110','SBT',250000),
+    -> ('E111','Federal',40000);
+Query OK, 11 rows affected (0.01 sec)
+Records: 11  Duplicates: 0  Warnings: 0
+
+mysql> select * from works;
++--------+--------------+--------+
+| emp_id | company_name | salary |
++--------+--------------+--------+
+| E101   | SBI          |  71000 |
+| E102   | SBI          |  90000 |
+| E103   | SBT          |  40000 |
+| E104   | Federal      |  37000 |
+| E105   | SBT          |  17000 |
+| E106   | Indian Bank  |  30000 |
+| E107   | SIB          |  21000 |
+| E108   | SIB          |  18000 |
+| E109   | Indian Bank  |  28000 |
+| E110   | SBT          |  250000|
+| E111   | Federal      |  40000 |
++--------+--------------+--------+
+11 rows in set (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+
+ INSERT INTO manages(emp_id, manager_id)
+    -> VALUES
+    ->   ('E101', 'E102'),
+    ->   ('E102', NULL),
+    ->   ('E103', 'E110'),
+    ->   ('E104', 'E111'),
+    ->   ('E105', 'E110'),
+    ->   ('E106', 'E109'),
+    ->   ('E107', NULL),
+    ->   ('E108', NULL),
+    ->   ('E109', NULL),
+    ->   ('E110', NULL),
+    ->   ('E111', NULL);
+Query OK, 11 rows affected (0.18 sec)
+Records: 11  Duplicates: 0  Warnings: 0
+
+mysql> select * from manages;
++--------+------------+
+| emp_id | manager_id |
++--------+------------+
+| E101   | E102       |
+| E102   | NULL       |
+| E103   | E110       |
+| E104   | E111       |
+| E105   | E110       |
+| E106   | E109       |
+| E107   | NULL       |
+| E108   | NULL       |
+| E109   | NULL       |
+| E110   | NULL       |
+| E111   | NULL       |
++--------+------------+
+11 rows in set (0.00 sec)
+
+

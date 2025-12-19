@@ -1,0 +1,201 @@
+
+S5R2-26
+Gokul.S
+
+                     Experiment_5
+                     ............
+ (1)
+                     
+ 
+     SELECT emp_name
+     FROM emp
+     WHERE emp_id IN (
+         SELECT emp_id
+         FROM works
+         WHERE company_name = 'SBI'
+     );
+
++----------+
+| emp_name |
++----------+
+| Adarsh   |
+| Bony     |
++----------+
+
+ (2)
+  
+  SELECT emp_name,city
+     FROM emp
+     WHERE emp_id IN (
+         SELECT w.emp_id
+         FROM works w, company c
+         WHERE w.company_name = c.company_name
+           AND c.city = (
+               SELECT city FROM emp e WHERE e.emp_id = w.emp_id
+           )
+     );
+
++----------+---------+
+| emp_name | city    |
++----------+---------+
+| Adarsh   | MG road |
+| Bony     | MG road |
+| George   | MG road |
++----------+---------+
+
+ (3)
+  
+ SELECT e.emp_id,
+            e.emp_name,
+            m.manager_id,
+            (SELECT emp_name
+             FROM emp
+             WHERE emp_id = m.manager_id) AS manager_name
+     FROM emp e, manages m
+     WHERE e.emp_id = m.emp_id
+       AND e.city = (SELECT city FROM emp WHERE emp_id = m.manager_id)
+       AND e.street_no = (SELECT street_no FROM emp WHERE emp_id = m.manager_id);
+
++--------+----------+------------+--------------+
+| emp_id | emp_name | manager_id | manager_name |
++--------+----------+------------+--------------+
+| E101   | Adarsh   | E102       | Bony         |
++--------+----------+------------+--------------+
+
+ (4)
+  
+  SELECT e.emp_id, e.emp_name, w.salary, w.company_name
+     FROM emp e, works w
+     WHERE e.emp_id = w.emp_id
+       AND w.salary > (
+           SELECT AVG(w2.salary)
+           FROM works w2
+           WHERE w2.company_name = w.company_name
+       );
++--------+----------+--------+--------------+
+| emp_id | emp_name | salary | company_name |
++--------+----------+--------+--------------+
+| E102   | Bony     |  90000 | SBI          |
+| E106   | Hayes    |  30000 | Indian Bank  |
+| E107   | Johnson  |  21000 | SIB          |
+| E110   | Lavanya  | 250000 | SBT          |
+| E111   | Niharika |  40000 | Federal      |
++--------+----------+--------+--------------+
+
+ (5)
+  
+  SELECT company_name, SUM(salary) AS total_salary
+     FROM works w1
+     GROUP BY company_name
+     HAVING SUM(salary) <= ALL (
+         SELECT SUM(salary)
+         FROM works w2
+         GROUP BY company_name
+     );
+
++--------------+--------------+
+| company_name | total_salary |
++--------------+--------------+
+| SIB          |        39000 |
++--------------+--------------+
+
+ (6)
+  
+ UPDATE works
+     SET salary = salary * 1.1
+     WHERE emp_id IN (
+         SELECT manager_id
+         FROM manages
+         WHERE manager_id IS NOT NULL
+     )
+     AND company_name = 'SBI';
+
+
+mysql> SELECT * from works;
++--------+--------------+--------+
+| emp_id | company_name | salary |
++--------+--------------+--------+
+| E101   | SBI          |  71000 |
+| E102   | SBI          |  99000 |
+| E103   | SBT          |  40000 |
+| E104   | Federal      |  37000 |
+| E105   | SBT          |  17000 |
+| E106   | Indian Bank  |  30000 |
+| E107   | SIB          |  21000 |
+| E108   | SIB          |  18000 |
+| E109   | Indian Bank  |  28000 |
+| E110   | SBT          | 250000 |
+| E111   | Federal      |  40000 |
++--------+--------------+--------+
+11 rows in set (0.00 sec)
+
+
+ (7)
+  
+ SELECT company_name, COUNT(emp_id) AS employee_count
+     FROM works
+     GROUP BY company_name
+     ORDER BY employee_count DESC
+     LIMIT 1;
++--------------+----------------+
+| company_name | employee_count |
++--------------+----------------+
+| SBT          |              3 |
++--------------+----------------+
+
+ (8)
+   
+
+  SELECT company_name, AVG(salary) AS avg_salary
+     FROM works
+     GROUP BY company_name
+     HAVING AVG(salary) > (
+         SELECT AVG(salary)
+         FROM works
+         WHERE company_name = 'Indian Bank'
+     );
++--------------+-------------+
+| company_name | avg_salary  |
++--------------+-------------+
+| Federal      |  38500.0000 |
+| SBI          |  85000.0000 |
+| SBT          | 102333.3333 |
++--------------+-------------+
+3 rows in set (0.84 sec)
+
+ (9)
+
+  SELECT emp_name,
+            (SELECT salary FROM works w WHERE w.emp_id = e.emp_id) AS salary
+     FROM emp e
+     WHERE emp_id IN (
+         SELECT emp_id
+         FROM works
+         WHERE salary > (
+             SELECT MAX(salary)
+             FROM works
+             WHERE company_name = 'Indian Bank'
+         )
+     );
++----------+--------+
+| emp_name | salary |
++----------+--------+
+| Adarsh   |  71000 |
+| Bony     |  99000 |
+| Catherin |  40000 |
+| Gleen    |  37000 |
+| Lavanya  | 250000 |
+| Niharika |  40000 |
++----------+--------+
+
+ (10)
+
+ SELECT emp_name
+     FROM emp
+     WHERE emp_name LIKE 'B%';
++----------+
+| emp_name |
++----------+
+| Bony     |
++----------+
+

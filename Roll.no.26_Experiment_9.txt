@@ -1,0 +1,93 @@
+S5R2-26
+Gokul.S
+
+
+                     Experiment_9
+                     ............
+
+
+1)
+
+ CREATE VIEW students_after_1999 AS
+     SELECT *
+     FROM student
+     WHERE STR_TO_DATE(admission_date, '%d-%b-%Y') > '1999-12-31';
+
+
+
+SELECT * FROM students_after_1999;
++--------------+--------------+-------------+----------------+----------------+
+| student_code | student_name | dob         | student_branch | admission_date |
++--------------+--------------+-------------+----------------+----------------+
+|            1 | Amitha       | 12-Jan-1987 | CS             | 01-Jun-2000    |
+|            2 | Vaidehi      | 25-Dec-1988 | ME             | 01-Jun-2000    |
+|            3 | Varun        | 02-Oct-1988 | ME             | 02-Jun-2000    |
+|            4 | Turner       | 05-Sep-1988 | EC             | 01-Jun-2000    |
+|            5 | Vani         | 20-Jul-1988 | EE             | 05-Jun-2000    |
+|            6 | Binu         | 13-Aug-1988 | ME             | 10-Jun-2000    |
+|            8 | Dona         | 02-Dec-1991 | CS             | 02-Jun-2000    |
+|            9 | Elana        | 05-Feb-1990 | CS             | 01-Jun-2000    |
+|           10 | Fahan        | 20-Mar-1988 | EC             | 05-Jun-2000    |
+|           11 | Ginu         | 13-Apr-1988 | EC             | 10-Jun-2000    |
++--------------+--------------+-------------+----------------+----------------+
+
+2)
+
+CREATE VIEW subjects_max_above_80 AS
+     SELECT *
+     FROM subject
+     WHERE max_mark > 80;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> SELECT * FROM subjects_max_above_80;
++--------------+--------------+----------+--------------+
+| subject_code | subject_name | max_mark | faculty_code |
++--------------+--------------+----------+--------------+
+|          501 | Maths        |      150 |          101 |
+|          502 | FSA          |      100 |          102 |
+|          503 | DBMS         |      100 |          105 |
+|          505 | DC           |      200 |          104 |
+|          508 | DBMS_lab     |      100 |          103 |
++--------------+--------------+----------+--------------+
+
+
+3)
+
+CREATE VIEW Highest_Mark_Per_Subject AS
+     SELECT 
+         subject_code,
+         MAX(marks) AS highest_mark
+     FROM 
+         M_mark
+     GROUP BY 
+         subject_code;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> SELECT * FROM Highest_Mark_Per_Subject;
++--------------+--------------+
+| subject_code | highest_mark |
++--------------+--------------+
+|          501 |           90 |
+|          502 |           89 |
+|          503 |           77 |
+|          504 |           95 |
+|          505 |           74 |
+|          508 |           98 |
++--------------+--------------+
+
+4)
+
+ UPDATE students_after_1999
+     SET admission_date = '15-Jun-2000'
+     WHERE student_name = 'Fahan';
+
+
+ SELECT * FROM students_after_1999 WHERE student_name = 'Fahan';
++--------------+--------------+-------------+----------------+----------------+
+| student_code | student_name | dob         | student_branch | admission_date |
++--------------+--------------+-------------+----------------+----------------+
+|           10 | Fahan        | 20-Mar-1988 | EC             | 15-Jun-2000    |
++--------------+--------------+-------------+----------------+----------------+
+1 row in set (0.00 sec)
+
+

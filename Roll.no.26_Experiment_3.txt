@@ -1,0 +1,118 @@
+S5R2-26
+Gokul.S
+.
+                     Experiment_3
+                     ............
+                     
+cd DBlab/
+sudo mysql
+
+create database employee;
+Query OK, 1 row affected (0.01 sec)
+
+use employee;
+Database changed
+
+create table emp(emp_id varchar(20) primary key,emp_name varchar(20),street_no varchar(20),city varchar(20));
+Query OK, 0 rows affected (0.09 sec)
+
+desc emp;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| emp_id    | varchar(20) | NO   | PRI | NULL    |       |
+| emp_name  | varchar(20) | YES  |     | NULL    |       |
+| street_no | varchar(20) | YES  |     | NULL    |       |
+| city      | varchar(20) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+create table company(company_name varchar(20) primary key,city varchar(20));
+Query OK, 0 rows affected (0.05 sec)
+
+desc company;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| company_name | varchar(20) | NO   | PRI | NULL    |       |
+| city         | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+
+create table works(emp_id varchar(20),foreign key(emp_id) references emp(emp_id),company_name varchar(20),foreign key(company_name) references company(company_name),salary int);
+Query OK, 0 rows affected (0.06 sec)
+
+desc works;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| emp_id       | varchar(20) | YES  | MUL | NULL    |       |
+| company_name | varchar(20) | YES  | MUL | NULL    |       |
+| salary       | int         | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+create table manages(emp_id varchar(20),foreign key(emp_id) references emp(emp_id),manager_id varchar(50) NULL);
+Query OK, 0 rows affected (0.05 sec)
+
+desc manages;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| emp_id     | varchar(20) | YES  | MUL | NULL    |       |
+| manager_id | varchar(50) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+
+alter table emp modify emp_name varchar(20) not null;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+desc emp;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| emp_id    | varchar(20) | NO   | PRI | NULL    |       |
+| emp_name  | varchar(20) | NO   |     | NULL    |       |
+| street_no | varchar(20) | YES  |     | NULL    |       |
+| city      | varchar(20) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+
+alter table emp add phone_no int;
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+desc emp;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| emp_id    | varchar(20) | NO   | PRI | NULL    |       |
+| emp_name  | varchar(20) | NO   |     | NULL    |       |
+| street_no | varchar(20) | YES  |     | NULL    |       |
+| city      | varchar(20) | YES  |     | NULL    |       |
+| phone_no  | int         | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+alter table emp drop phone_no ;
+Query OK, 0 rows affected (0.13 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+desc emp;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| emp_id    | varchar(20) | NO   | PRI | NULL    |       |
+| emp_name  | varchar(20) | NO   |     | NULL    |       |
+| street_no | varchar(20) | YES  |     | NULL    |       |
+| city      | varchar(20) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+
+

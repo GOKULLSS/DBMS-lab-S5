@@ -1,0 +1,229 @@
+
+
+S5R2-26
+Gokul.S
+
+
+                     Experiment_10
+                     ............
+
+
+1)
+
+mysql> SELECT ABS(-100) FROM dual;
++-----------+
+| ABS(-100) |
++-----------+
+|       100 |
++-----------+
+1 row in set (0.00 sec)
+
+2)
+
+
+mysql> SELECT FLOOR(2345.78) FROM dual;
++----------------+
+| FLOOR(2345.78) |
++----------------+
+|           2345 |
++----------------+
+1 row in set (0.00 sec)
+
+3)
+
+mysql> SELECT CEIL(8.5) FROM dual;
++-----------+
+| CEIL(8.5) |
++-----------+
+|         9 |
++-----------+
+1 row in set (0.00 sec)
+
+4)
+
+mysql> SELECT GREATEST(23,67,90,123,78,50) FROM dual;
++------------------------------+
+| GREATEST(23,67,90,123,78,50) |
++------------------------------+
+|                          123 |
++------------------------------+
+1 row in set (0.00 sec)
+
+5)
+
+mysql> SELECT LEAST(23,67,90,123,78,50) FROM dual;
++---------------------------+
+| LEAST(23,67,90,123,78,50) |
++---------------------------+
+|                        23 |
++---------------------------+
+1 row in set (0.00 sec)
+
+6)
+
+mysql> SELECT LENGTH("Rajeshwari") FROM dual;
++----------------------+
+| LENGTH("Rajeshwari") |
++----------------------+
+|                   10 |
++----------------------+
+1 row in set (0.00 sec)
+
+7)
+
+mysql> SELECT sqrt(16) FROM dual;
++----------+
+| sqrt(16) |
++----------+
+|        4 |
++----------+
+1 row in set (0.01 sec)
+
+8)
+
+mysql> SELECT POWER(2,4) FROM dual;
++------------+
+| POWER(2,4) |
++------------+
+|         16 |
++------------+
+1 row in set (0.00 sec)
+
+9)
+
+mysql> SELECT ROUND(5.86) FROM dual;
++-------------+
+| ROUND(5.86) |
++-------------+
+|           6 |
++-------------+
+1 row in set (0.01 sec)
+
+10)
+
+mysql> SELECT SIN(90) FROM dual;
++--------------------+
+| SIN(90)            |
++--------------------+
+| 0.8939966636005579 |
++--------------------+
+1 row in set (0.00 sec)
+
+11)
+
+mysql> SELECT COS(45) FROM dual;
++--------------------+
+| COS(45)            |
++--------------------+
+| 0.5253219888177297 |
++--------------------+
+1 row in set (0.00 sec)
+
+12)
+
+SELECT SIN(-128) FROM dual;
++---------------------+
+| SIN(-128)           |
++---------------------+
+| -0.7210377105017316 |
++---------------------+
+
+SELECT SIN(128) FROM dual;
++--------------------+
+| SIN(128)           |
++--------------------+
+| 0.7210377105017316 |
++--------------------+
+
+
+13)
+
+ SELECT log(10,100) FROM dual;
++-------------+
+| log(10,100) |
++-------------+
+|           2 |
++-------------+
+
+
+14)
+
+SELECT mod(4,3) FROM dual;
++----------+
+| mod(4,3) |
++----------+
+|        1 |
++----------+
+
+15)
+
+SELECT current_date FROM dual;
++--------------+
+| current_date |
++--------------+
+| 2025-09-19   |
++--------------+
+
+
+16)
+
+SELECT ascii('T') FROM dual;
++------------+
+| ascii('T') |
++------------+
+|         84 |
++------------+
+
+
+17)
+
+ SELECT upper('marian engineering college') FROM dual;
++-------------------------------------+
+| upper('marian engineering college') |
++-------------------------------------+
+| MARIAN ENGINEERING COLLEGE          |
++-------------------------------------+
+
+
+18)
+
+ SELECT lower('MARIAN  engineering COLLEGE') FROM dual;
++--------------------------------------+
+| lower('MARIAN  engineering COLLEGE') |
++--------------------------------------+
+| marian  engineering college          |
++--------------------------------------+
+
+
+19)
+
+SELECT student_name,replace(student_name ,'th','dh') FROM student;
++--------------+----------------------------------+
+| student_name | replace(student_name ,'th','dh') |
++--------------+----------------------------------+
+| Amitha       | Amidha                           |
+| Vaidehi      | Vaidehi                          |
+| Varun        | Varun                            |
+| Turner       | Turner                           |
+| Vani         | Vani                             |
+| Binu         | Binu                             |
+| Chithra      | Chidhra                          |
+| Dona         | Dona                             |
+| Elana        | Elana                            |
+| Fahan        | Fahan                            |
+| Ginu         | Ginu                             |
+| Hamna        | Hamna                            |
++--------------+----------------------------------+
+
+
+20)
+
+ SELECT trim('a' FROM 'anaconda') FROM dual;
++---------------------------+
+| trim('a' FROM 'anaconda') |
++---------------------------+
+| nacond                    |
++---------------------------+
+
+
+

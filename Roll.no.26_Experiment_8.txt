@@ -1,0 +1,215 @@
+S5R2-26
+Gokul.S
+
+
+                     Experiment_8
+                     ............
+
+1)
+
+
+SELECT 
+         s.student_name,
+         s.student_branch,
+         f.faculty_name,
+         sub.subject_name,
+         m.marks
+     FROM 
+         M_mark m
+     JOIN 
+        student s ON m.student_code = s.student_code
+     JOIN 
+         subject sub ON m.subject_code = sub.subject_code
+     JOIN 
+         faculty f ON sub.faculty_code = f.faculty_code
+     ORDER BY 
+         s.student_name, sub.subject_name;
++--------------+----------------+--------------+--------------+-------+
+| student_name | student_branch | faculty_name | subject_name | marks |
++--------------+----------------+--------------+--------------+-------+
+| Amitha       | CS             | Jayakumar    | DBMS         |    50 |
+| Amitha       | CS             | Vidya        | DBMS_lab     |    70 |
+| Amitha       | CS             | Sangeetha    | DC           |    40 |
+| Amitha       | CS             | Bindu        | FSA          |    70 |
+| Amitha       | CS             | Silgy        | Maths        |    40 |
+| Amitha       | CS             | Vidya        | OS           |    80 |
+| Binu         | ME             | Jayakumar    | DBMS         |    40 |
+| Binu         | ME             | Bindu        | FSA          |    43 |
+| Binu         | ME             | Silgy        | Maths        |    67 |
+| Binu         | ME             | Vidya        | OS           |    23 |
+| Chithra      | ME             | Sangeetha    | DC           |    42 |
+| Chithra      | ME             | Silgy        | Maths        |    23 |
+| Chithra      | ME             | Vidya        | OS           |    40 |
+| Dona         | CS             | Sangeetha    | DC           |    40 |
+| Dona         | CS             | Silgy        | Maths        |    43 |
+| Elana        | CS             | Vidya        | DBMS_lab     |    35 |
+| Elana        | CS             | Silgy        | Maths        |    42 |
+| Elana        | CS             | Vidya        | OS           |     1 |
+| Fahan        | EC             | Sangeetha    | DC           |    74 |
+| Fahan        | EC             | Silgy        | Maths        |    50 |
+| Fahan        | EC             | Vidya        | OS           |     1 |
+| Ginu         | EC             | Vidya        | DBMS_lab     |    98 |
+| Ginu         | EC             | Silgy        | Maths        |    60 |
+| Hamna        | EE             | Jayakumar    | DBMS         |    67 |
+| Hamna        | EE             | Silgy        | Maths        |    40 |
+| Turner       | EC             | Silgy        | Maths        |    50 |
+| Vaidehi      | ME             | Jayakumar    | DBMS         |    77 |
+| Vaidehi      | ME             | Vidya        | DBMS_lab     |    98 |
+| Vaidehi      | ME             | Sangeetha    | DC           |    74 |
+| Vaidehi      | ME             | Bindu        | FSA          |    89 |
+| Vaidehi      | ME             | Silgy        | Maths        |    90 |
+| Vaidehi      | ME             | Vidya        | OS           |    95 |
+| Vani         | EE             | Bindu        | FSA          |    43 |
+| Vani         | EE             | Silgy        | Maths        |    60 |
+| Vani         | EE             | Vidya        | OS           |    23 |
+| Varun        | ME             | Jayakumar    | DBMS         |    40 |
+| Varun        | ME             | Vidya        | DBMS_lab     |    35 |
+| Varun        | ME             | Sangeetha    | DC           |    40 |
+| Varun        | ME             | Bindu        | FSA          |    43 |
+| Varun        | ME             | Silgy        | Maths        |    40 |
+| Varun        | ME             | Vidya        | OS           |    40 |
++--------------+----------------+--------------+--------------+-------+
+
+2)
+
+SELECT s.student_name, sub.subject_name
+     FROM student s
+     JOIN M_mark m ON s.student_code = m.student_code
+     JOIN subject sub ON m.subject_code = sub.subject_code
+     JOIN faculty f ON sub.faculty_code = f.faculty_code
+     WHERE f.faculty_name = 'Sangeetha';
++--------------+--------------+
+| student_name | subject_name |
++--------------+--------------+
+| Amitha       | DC           |
+| Vaidehi      | DC           |
+| Varun        | DC           |
+| Fahan        | DC           |
+| Dona         | DC           |
+| Chithra      | DC           |
++--------------+--------------+
+
+3)
+
+SELECT 
+         sub.subject_name,
+         f.faculty_name,
+         AVG(m.marks) AS average_marks
+     FROM 
+         M_mark m
+     JOIN 
+         subject sub ON m.subject_code = sub.subject_code
+     JOIN 
+         faculty f ON sub.faculty_code = f.faculty_code
+     GROUP BY 
+         m.subject_code, sub.subject_name, f.faculty_name
+     ORDER BY 
+         average_marks DESC;
++--------------+--------------+---------------+
+| subject_name | faculty_name | average_marks |
++--------------+--------------+---------------+
+| DBMS_lab     | Vidya        |       67.2000 |
+| FSA          | Bindu        |       57.6000 |
+| DBMS         | Jayakumar    |       54.8000 |
+| DC           | Sangeetha    |       51.6667 |
+| Maths        | Silgy        |       50.4167 |
+| OS           | Vidya        |       37.8750 |
++--------------+--------------+---------------+
+
+4)
+
+SELECT 
+         sub.subject_name,
+         f.faculty_name,
+         s.student_name,
+         m.marks
+     FROM 
+         M_mark m
+     JOIN 
+         student s ON m.student_code = s.student_code
+     JOIN 
+         subject sub ON m.subject_code = sub.subject_code
+     JOIN 
+         faculty f ON sub.faculty_code = f.faculty_code
+     WHERE 
+         (m.subject_code, m.marks) IN (
+             SELECT subject_code, MAX(marks)
+            FROM M_mark
+             GROUP BY subject_code
+         )
+     ORDER BY 
+         sub.subject_name;
++--------------+--------------+--------------+-------+
+| subject_name | faculty_name | student_name | marks |
++--------------+--------------+--------------+-------+
+| DBMS         | Jayakumar    | Vaidehi      |    77 |
+| DBMS_lab     | Vidya        | Vaidehi      |    98 |
+| DBMS_lab     | Vidya        | Ginu         |    98 |
+| DC           | Sangeetha    | Vaidehi      |    74 |
+| DC           | Sangeetha    | Fahan        |    74 |
+| FSA          | Bindu        | Vaidehi      |    89 |
+| Maths        | Silgy        | Vaidehi      |    90 |
+| OS           | Vidya        | Vaidehi      |    95 |
++--------------+--------------+--------------+-------+
+
+5)
+
+SELECT faculty_name AS name
+     FROM faculty
+     
+     UNION ALL
+     
+     SELECT student_name AS name
+     FROM student;
++-----------+
+| name      |
++-----------+
+| Silgy     |
+| Bindu     |
+| Vidya     |
+| Sangeetha |
+| Jayakumar |
+| Amitha    |
+| Vaidehi   |
+| Varun     |
+| Turner    |
+| Vani      |
+| Binu      |
+| Chithra   |
+| Dona      |
+| Elana     |
+| Fahan     |
+| Ginu      |
+| Hamna     |
++-----------+
+
+
+
+6)
+
+SELECT DISTINCT f.faculty_code, f.faculty_name
+     FROM faculty f
+     JOIN subject s ON f.faculty_code = s.faculty_code;
++--------------+--------------+
+| faculty_code | faculty_name |
++--------------+--------------+
+|          101 | Silgy        |
+|          102 | Bindu        |
+|          103 | Vidya        |
+|          104 | Sangeetha    |
+|          105 | Jayakumar    |
++--------------+--------------+
+
+7)
+
+SELECT sub.subject_code, sub.subject_name
+     FROM subject sub
+     LEFT JOIN M_mark m ON sub.subject_code = m.subject_code
+     WHERE m.subject_code IS NULL;
+Empty set (0.00 sec)
+
+
+
+
+
+

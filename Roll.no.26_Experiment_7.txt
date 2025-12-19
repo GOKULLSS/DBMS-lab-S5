@@ -1,0 +1,311 @@
+S5R2-26
+Gokul.S
+
+
+
+                     Experiment_7
+                     ............
+                     
+use company;
+                     
+                     
+                     
+CREATE TABLE department(
+           dpt_id int primary key,
+           dpt_name varchar(30),
+           manager_id int,
+           loc varchar(30));
+
+
+
+
+desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dpt_id     | int         | NO   | PRI | NULL    |       |
+| dpt_name   | varchar(30) | YES  |     | NULL    |       |
+| manager_id | int         | YES  |     | NULL    |       |
+| loc        | varchar(30) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+
+
+
+CREATE TABLE emp (
+         emp_no INT PRIMARY KEY,
+         emp_name VARCHAR(30),
+         job VARCHAR(30),
+         salary INT,
+         hired_date DATE,
+         commission INT,
+         dpt_id INT,
+         FOREIGN KEY (dpt_id) REFERENCES department(dpt_id)
+     );
+
+ desc emp;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| emp_no     | int         | NO   | PRI | NULL    |       |
+| emp_name   | varchar(30) | YES  |     | NULL    |       |
+| job        | varchar(30) | YES  |     | NULL    |       |
+| salary     | int         | YES  |     | NULL    |       |
+| hired_date | date        | YES  |     | NULL    |       |
+| commission | int         | YES  |     | NULL    |       |
+| dpt_id     | int         | YES  | MUL | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+
+
+INSERT INTO department(dpt_id, dpt_name, manager_id, loc)
+     VALUES
+         (1, 'Administration', NULL, 'Boston'),
+         (2, 'Marketing', NULL, 'Boston'),
+         (3, 'Purchace', NULL, 'Perryridge'),
+         (4, 'Programming', NULL, 'Hudson'),
+         (5, 'HR', NULL, 'Hudson');
+
+
+
+SELECT * FROM department;
++--------+----------------+------------+------------+
+| dpt_id | dpt_name       | manager_id | loc        |
++--------+----------------+------------+------------+
+|      1 | Administration |       NULL | Boston     |
+|      2 | Marketing      |       NULL | Boston     |
+|      3 | Purchace       |       NULL | Perryridge |
+|      4 | Programming    |       NULL | Hudson     |
+|      5 | HR             |       NULL | Hudson     |
++--------+----------------+------------+------------+
+
+
+INSERT INTO emp (emp_no, emp_name, job, salary, hired_date, commission, dpt_id)
+     VALUES
+         (1, 'Steven', 'Marketing', 24000, '1995-01-06', NULL, 2),
+         (2, 'Neena', 'Fi_account', 34000, '1987-02-06', NULL, 1),
+         (3, 'L_experiment', 'fi_mgr', 240000, '1980-01-06', NULL, 1),
+         (4, 'AI_experiment_Ander', 'sa_rep', 20000, '1987-06-06', NULL, 4),
+         (5, 'Bruce', 'IT_prog', 24000, '1990-07-06', NULL, 4),
+         (6, 'David', 'IT_prog', 22000, '1991-09-06', NULL, 4),
+         (7, 'Vipin', 'IT_prog', 28000, '1987-11-16', NULL, 4),
+         (8, 'Diana', 'Pur_man', 24000, '1987-01-26', NULL, 3),
+         (9, 'John', 'fi_acc', 24000, '1992-12-01', NULL, 1),
+         (10, 'Ismial', 'clerk', 4000, '1994-03-29', NULL, 3),
+         (11, 'Mathew', 'clerk', 46000, '1992-10-12', 200, 3),
+         (12, 'Hayas', 'Marketing', 14000, '1998-04-21', 1000, 2),
+         (13, 'Sarun', 'Marketing', 18000, '1993-05-18', NULL, 2),
+         (14, 'Henin', 'fi_mgr', 240000, '1980-08-06', NULL, 1),
+         (15, 'Greesh', 'Clerk', 24000, '1980-08-06', NULL, 5);
+
+SELECT * FROM emp;
++--------+---------------------+------------+--------+------------+------------+--------+
+| emp_no | emp_name            | job        | salary | hired_date | commission | dpt_id |
++--------+---------------------+------------+--------+------------+------------+--------+
+|      1 | Steven              | Marketing  |  24000 | 1995-01-06 |       NULL |      2 |
+|      2 | Neena               | Fi_account |  34000 | 1987-02-06 |       NULL |      1 |
+|      3 | L_experiment        | fi_mgr     | 240000 | 1980-01-06 |       NULL |      1 |
+|      4 | AI_experiment_Ander | sa_rep     |  20000 | 1987-06-06 |       NULL |      4 |
+|      5 | Bruce               | IT_prog    |  24000 | 1990-07-06 |       NULL |      4 |
+|      6 | David               | IT_prog    |  22000 | 1991-09-06 |       NULL |      4 |
+|      7 | Vipin               | IT_prog    |  28000 | 1987-11-16 |       NULL |      4 |
+|      8 | Diana               | Pur_man    |  24000 | 1987-01-26 |       NULL |      3 |
+|      9 | John                | fi_acc     |  24000 | 1992-12-01 |       NULL |      1 |
+|     10 | Ismial              | clerk      |   4000 | 1994-03-29 |       NULL |      3 |
+|     11 | Mathew              | clerk      |  46000 | 1992-10-12 |        200 |      3 |
+|     12 | Hayas               | Marketing  |  14000 | 1998-04-21 |       1000 |      2 |
+|     13 | Sarun               | Marketing  |  18000 | 1993-05-18 |       NULL |      2 |
+|     14 | Henin               | fi_mgr     | 240000 | 1980-08-06 |       NULL |      1 |
+|     15 | Greesh              | Clerk      |  24000 | 1980-08-06 |       NULL |      5 |
++--------+---------------------+------------+--------+------------+------------+--------+
+
+alter table department add foreign key(manager_id) references emp(emp_no);
+
+
+desc department;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| dpt_id     | int         | NO   | PRI | NULL    |       |
+| dpt_name   | varchar(30) | YES  |     | NULL    |       |
+| manager_id | int         | YES  | MUL | NULL    |       |
+| loc        | varchar(30) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+
+
+UPDATE department SET manager_id = 1 WHERE dpt_id = 2 ;
+UPDATE department SET manager_id = 2 WHERE dpt_id = 1 ;
+UPDATE department SET manager_id = 8 WHERE dpt_id = 3 ;
+UPDATE department SET manager_id = 7 WHERE dpt_id = 4 ;
+  
+   select * from department;
+   
+   
++--------+----------------+------------+------------+
+| dpt_id | dpt_name       | manager_id | loc        |
++--------+----------------+------------+------------+
+|      1 | Administration |          2 | Boston     |
+|      2 | Marketing      |          1 | Boston     |
+|      3 | Purchace       |          8 | Perryridge |
+|      4 | Programming    |          7 | Hudson     |
+|      5 | HR             |       NULL | Hudson     |
++--------+----------------+------------+------------+
+
+1)
+
+
+SELECT emp_name, salary
+     FROM emp
+     WHERE salary NOT BETWEEN 5000 AND 35000;
++--------------+--------+
+| emp_name     | salary |
++--------------+--------+
+| L_experiment | 240000 |
+| Ismial       |   4000 |
+| Mathew       |  46000 |
+| Henin        | 240000 |
++--------------+--------+
+
+
+2)
+
+
+SELECT emp_name, job, hired_date
+     FROM emp
+     WHERE hired_date BETWEEN '1990-02-20' AND '1998-05-01'
+     ORDER BY hired_date ASC;
++----------+-----------+------------+
+| emp_name | job       | hired_date |
++----------+-----------+------------+
+| Bruce    | IT_prog   | 1990-07-06 |
+| David    | IT_prog   | 1991-09-06 |
+| Mathew   | clerk     | 1992-10-12 |
+| John     | fi_acc    | 1992-12-01 |
+| Sarun    | Marketing | 1993-05-18 |
+| Ismial   | clerk     | 1994-03-29 |
+| Steven   | Marketing | 1995-01-06 |
+| Hayas    | Marketing | 1998-04-21 |
++----------+-----------+------------+
+
+3)
+
+SELECT emp_name AS Employee, salary AS `Monthly Salary`
+     FROM emp
+     WHERE salary BETWEEN 5000 AND 12000
+       AND dpt_id IN (2, 4);
+Empty set (0.00 sec)
+
+4)
+
+SELECT emp_name, hired_date
+     FROM emp
+     WHERE YEAR(hired_date) = 1994;
++----------+------------+
+| emp_name | hired_date |
++----------+------------+
+| Ismial   | 1994-03-29 |
++----------+------------+
+
+5)
+
+SELECT emp_name, salary, commission
+     FROM emp
+     WHERE commission IS NOT NULL
+     ORDER BY salary DESC, commission DESC;
++----------+--------+------------+
+| emp_name | salary | commission |
++----------+--------+------------+
+| Mathew   |  46000 |        200 |
+| Hayas    |  14000 |       1000 |
++----------+--------+------------+
+
+6) 
+
+mysql> select emp_name,job from emp e ,dep d where e.dep_id=d.dep_id and mgr_id is null;
++----------+-------+
+| emp_name | job   |
++----------+-------+
+| Greesh   | Clerk |
++----------+-------+
+
+
+7)
+
+SELECT emp_name
+     FROM emp
+     WHERE emp_name LIKE '__a%';
++----------+
+| emp_name |
++----------+
+| Diana    |
++----------+
+
+8)
+
+SELECT emp_name
+     FROM emp
+     WHERE emp_name LIKE '%a%'
+       AND emp_name LIKE '%e%';
++---------------------+
+| emp_name            |
++---------------------+
+| Neena               |
+| AI_experiment_Ander |
+| Mathew              |
++---------------------+
+
+9)
+
+SELECT emp_name, job, salary
+     FROM emp
+     WHERE (job = 'sa_rep' OR LOWER(job) = 'clerk')
+       AND salary NOT IN (20000, 4000, 7000);
++----------+-------+--------+
+| emp_name | job   | salary |
++----------+-------+--------+
+| Mathew   | clerk |  46000 |
+| Greesh   | Clerk |  24000 |
++----------+-------+--------+
+
+10)
+
+SELECT 
+         CONCAT(UPPER(LEFT(emp_name, 1)), LOWER(SUBSTRING(emp_name, 2))) AS 'Formatted Name',
+         LENGTH(emp_name) AS 'Name Length'
+     FROM emp
+     WHERE emp_name LIKE 'J%' 
+        OR emp_name LIKE 'A%' 
+        OR emp_name LIKE 'M%'
+     ORDER BY `Formatted Name`;
++---------------------+-------------+
+| Formatted Name      | Name Length |
++---------------------+-------------+
+| Ai_experiment_ander |          19 |
+| John                |           4 |
+| Mathew              |           6 |
++---------------------+-------------+
+
+11)
+
+ SELECT emp.emp_name, department.dpt_name, department.dpt_id
+     FROM emp, department
+     WHERE department.dpt_id = emp.dpt_id;
++---------------------+----------------+--------+
+| emp_name            | dpt_name       | dpt_id |
++---------------------+----------------+--------+
+| Steven              | Marketing      |      2 |
+| Neena               | Administration |      1 |
+| L_experiment        | Administration |      1 |
+| AI_experiment_Ander | Programming    |      4 |
+| Bruce               | Programming    |      4 |
+| David               | Programming    |      4 |
+| Vipin               | Programming    |      4 |
+| Diana               | Purchace       |      3 |
+| John                | Administration |      1 |
+| Ismial              | Purchace       |      3 |
+| Mathew              | Purchace       |      3 |
+| Hayas               | Marketing      |      2 |
+| Sarun               | Marketing      |      2 |
+| Henin               | Administration |      1 |
+| Greesh              | HR             |      5 |
++---------------------+----------------+--------+
+15 rows in set (0.00 sec)
+
